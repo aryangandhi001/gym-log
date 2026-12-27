@@ -12,10 +12,10 @@ export default tseslint.config(
     rules: { 'react-hooks/rules-of-hooks': 'error', 'react-hooks/exhaustive-deps': 'error' },
   },
   {
-    // Coaching rules stay pure: no database, no UI.
-    files: ['src/coach/**/*.ts'],
+    // Coaching rules and food maths stay pure: no database, no UI.
+    files: ['src/coach/**/*.ts', 'src/food/**/*.ts'],
     rules: {
-      'no-restricted-imports': ['error', { patterns: ['react*', 'dexie*', '**/ui/*', '**/screens/*', '**/db/db', '**/db/actions'] }],
+      'no-restricted-imports': ['error', { patterns: ['react*', 'dexie*', '**/ui/*', '**/screens/*', '**/db/db', '**/db/actions', '**/db/foodActions'] }],
     },
   },
 );

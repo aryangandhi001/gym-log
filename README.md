@@ -1,6 +1,6 @@
 # Gym Log
 
-A workout log for one person. It runs in the phone's browser, works offline, and keeps all logs on the phone. No login, no server, no cost.
+A workout log and food diary for one person. It runs in the phone's browser, works offline, and keeps all logs on the phone. No login, no server, no cost.
 
 ## Run it
 
@@ -12,7 +12,7 @@ npm run dev        # http://localhost:5173/gym-log/
 npm run typecheck
 npm run lint
 npm test           # logic and database
-npm run e2e        # full workout at 390 px, offline
+npm run e2e        # full workout and food day at 390 px, offline
 ```
 
 The browser test uses `/usr/bin/brave-browser` if it exists. Otherwise run `npx playwright install chromium` once.
@@ -47,7 +47,8 @@ Logs are in IndexedDB on the phone and are never sent anywhere. Clearing the bro
 ## Code
 
 - `src/coach/`: coaching logic as pure functions
-- `src/db/`: tables, seed program and every change to the data
+- `src/food/`: nutrition maths, search and recent foods as pure functions
+- `src/db/`: tables, seed program, starter foods and every change to the data
 - `src/lib/dates.ts`: all date logic, in Asia/Kolkata
 - `src/screens/`, `src/ui/`: the interface
 

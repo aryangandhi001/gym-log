@@ -18,7 +18,7 @@ export function Keypad({ title, value, decimal, max, min = 0, onSave, onClose }:
   const press = (k: string) => {
     if (k === '.' && (text.includes('.') || !decimal)) return;
     const next = text === '' && k === '.' ? '0.' : text === '0' && k !== '.' ? k : text + k;
-    if (/^\d{0,3}(\.\d{0,2})?$/.test(next) && Number(next) <= max) setText(next);
+    if (/^\d{0,4}(\.\d{0,2})?$/.test(next) && Number(next) <= max) setText(next);
   };
   const n = text === '' ? value : Number(text);
   const ok = n !== null && n >= min;

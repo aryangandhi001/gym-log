@@ -122,6 +122,86 @@ export interface RestTimer {
 
 export interface Settings {
   programStart: Day;
+  targets: FoodTargets;
+  /** Size of my katori. Katori weights that I have not set myself scale with it. */
+  katoriMl: number;
+}
+
+export interface FoodTargets {
+  kcal: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fibre: number;
+}
+
+/** null = unknown. It is never counted as 0 without saying so. */
+export type Nutrients = Record<keyof FoodTargets, number | null>;
+
+export type Unit =
+  | 'g' | 'ml' | 'piece' | 'katori' | 'cup' | 'glass' | 'tbsp' | 'tsp' | 'scoop' | 'pack' | 'sachet' | 'serving';
+export type FoodState = 'raw' | 'dry' | 'cooked';
+export type Trust = 'label' | 'database' | 'estimate' | 'mine';
+
+export interface FoodUnit {
+  unit: Unit;
+  /** Grams or ml in one unit. For a katori: at the default size, unless `fixed`. */
+  size: number;
+  /** I typed this weight, so the katori setting no longer changes it. */
+  fixed?: boolean;
+  /** The weight is a typical value, not from a label. */
+  about?: boolean;
+}
+
+export interface Food {
+  id: string;
+  name: string;
+  aliases: string[];
+  brand?: string;
+  /** What the values are for. Raw and cooked versions are separate foods. */
+  state?: FoodState;
+  base: 'g' | 'ml';
+  /** `values` are for this many g or ml, exactly as the source gives them. */
+  per: number;
+  values: Nutrients;
+  /** Besides plain g or ml. */
+  units: FoodUnit[];
+  usual: { amount: number; unit: Unit };
+  source: string;
+  trust: Trust;
+  diet: 'veg' | 'egg' | 'meat';
+}
+
+/** One line in the diary. It has its own copy of the food's values, so editing a food never changes past days. */
+export interface Entry {
+  id: string;
+  date: Day;
+  mealId: string;
+  /** null for a quick add. */
+  foodId: string | null;
+  name: string;
+  state?: FoodState;
+  trust: Trust;
+  base: 'g' | 'ml';
+  per: number;
+  values: Nutrients;
+  amount: number;
+  unit: Unit;
+  unitSize: number;
+  addedAt: number;
+}
+
+export interface Meal {
+  id: string;
+  name: string;
+  order: number;
+  hidden: boolean;
+}
+
+export interface FoodDay {
+  date: Day;
+  /** Only finished days count in averages. */
+  finished: boolean;
 }
 
 export interface MetaRow {

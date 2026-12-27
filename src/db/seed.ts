@@ -1,7 +1,11 @@
 import type { Weekday } from '../lib/dates';
 import type { CardioPlan, Equipment, Exercise, Muscle, ProgramDay, ProgramItem, Settings } from './types';
 
-export const DEFAULT_SETTINGS: Settings = { programStart: '2026-12-28' };
+export const DEFAULT_SETTINGS: Settings = {
+  programStart: '2026-12-28',
+  targets: { kcal: 2150, protein: 145, carbs: 250, fat: 60, fibre: 30 },
+  katoriMl: 150,
+};
 
 const STEP: Record<Equipment, number> = { barbell: 2.5, dumbbell: 2.5, machine: 5, cable: 5, bodyweight: 2.5 };
 

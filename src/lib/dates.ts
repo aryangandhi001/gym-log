@@ -52,3 +52,9 @@ export function weekLabel(day: Day, start: Day): string {
   if (week > PROGRAM_WEEKS) return `${PROGRAM_WEEKS} weeks finished`;
   return `Week ${week} of ${PROGRAM_WEEKS}`;
 }
+
+/** Minutes since midnight in India. */
+export function minuteOfDay(ms: number): number {
+  const d = new Date(ms + IST_OFFSET_MS);
+  return d.getUTCHours() * 60 + d.getUTCMinutes();
+}
